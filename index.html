@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>週払いシフト管理</title>
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="週払いシフト" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%232563eb'/%3E%3Ctext x='50%25' y='56%25' font-size='90' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3E%E9%80%B1%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%E7%AE%A1%E7%90%86%22%2C%22short_name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f4f6%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'40'%2520fill%3D'%25232563eb'%2F%253E%253Ctext%2520x%3D'50%2525'%2520y%3D'56%2525'%2520font-size%3D'96'%2520text-anchor%3D'middle'%2520dominant-baseline%3D'middle'%2520fill%3D'%2523ffffff'%2520font-family%3D'sans-serif'%2520font-weight%3D'bold'%253E%25E9%2580%25B1%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: #f3f4f6;
+      color: #111827;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    button, input, select {
+      font-family: inherit;
+      font-size: 14px;
+      min-width: 0;
+    }
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 76px;
+      position: relative;
+      box-shadow: 0 0 24px rgba(0,0,0,0.06);
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #2563eb;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .header-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .month-btn {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .summary-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      padding: 10px 12px;
+      background: #eff6ff;
+      border-bottom: 1px solid #dbeafe;
+    }
+    .summary-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      border: 1px solid #dbeafe;
+      min-width: 0;
+    }
+    .summary-label {
+      font-size: 11px;
+      color: #6b7280;
+      font-weight: 600;
+    }
+    .summary-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .main {
+      flex: 1;
+      padding: 10px;
+      width: 100%;
+    }
+    .week-header {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+    .week-header div:first-child { color: #ef4444; }
+    .week-header div:last-child { color: #2563eb; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+      width: 100%;
+    }
+    .cal-cell {
+      min-height: 76px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 3px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .cal-cell.other {
+      background: #f9fafb;
+      opacity: 0.45;
+    }
+    .cal-cell.today {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .cal-date {
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cal-date.sun { color: #ef4444; }
+    .cal-date.sat { color: #2563eb; }
+    .pay-badge {
+      font-size: 9px;
+      background: #fef3c7;
+      color: #b45309;
+      border-radius: 4px;
+      padding: 1px 3px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .shift-chip {
+      font-size: 9px;
+      color: #fff;
+      border-radius: 4px;
+      padding: 2px 3px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-danger { background: #fee2e2; color: #dc2626; }
+    .btn-ghost { background: #f3f4f6; color: #374151; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+    .row-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    .field {
+      margin-bottom: 10px;
+      width: 100%;
+      min-width: 0;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+    .input, .select {
+      width: 100%;
+      max-width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+      color: #111827;
+      display: block;
+    }
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+    }
+    .seg {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6px;
+      background: #f3f4f6;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .seg button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px;
+      font-weight: 700;
+      background: transparent;
+      color: #6b7280;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: #fff;
+      color: #2563eb;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .preset-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .preset-chip {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .bottom-nav-inner {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-top: 1px solid #e5e7eb;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #6b7280;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav-btn.active {
+      color: #2563eb;
+    }
+    .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0,0,0,0.45);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    .modal-backdrop.hidden {
+      display: none;
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #fff;
+      border-radius: 16px 16px 0 0;
+      padding: 16px;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .close-btn {
+      border: none;
+      background: #f3f4f6;
+      color: #374151;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #f3f4f6;
+      color: #374151;
+    }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+    .muted { color: #6b7280; font-size: 12px; }
+    .empty { text-align: center; color: #9ca3af; padding: 24px 12px; font-size: 13px; }
+    .pattern-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 4px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .hr {
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="header-title">週払いシフト</h1>
+      <div class="month-nav" id="monthNav">
+        <button class="month-btn" type="button" onclick="changeMonth(-1)">‹</button>
+        <span id="monthLabel" style="font-weight:700;min-width:78px;text-align:center;"></span>
+        <button class="month-btn" type="button" onclick="changeMonth(1)">›</button>
+      </div>
+    </header>
+
+    <div class="summary-bar" id="summaryBar">
+      <div class="summary-card">
+        <div class="summary-label">表示月の支給見込</div>
+        <div class="summary-val" id="sumMonthPay">¥0</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">表示月の勤務時間</div>
+        <div class="summary-val" id="sumMonthHours">0.0h</div>
+      </div>
+    </div>
+
+    <main class="main" id="mainContent"></main>
+
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button class="nav-btn active" data-tab="calendar" onclick="switchTab('calendar')">
+          <span class="nav-icon">📅</span><span>カレンダー</span>
+        </button>
+        <button class="nav-btn" data-tab="pay" onclick="switchTab('pay')">
+          <span class="nav-icon">💰</span><span>週払い集計</span>
+        </button>
+        <button class="nav-btn" data-tab="jobs" onclick="switchTab('jobs')">
+          <span class="nav-icon">🏢</span><span>勤務先</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- シフト入力モーダル -->
+  <div class="modal-backdrop hidden" id="shiftModal" onclick="if(event.target===this) closeShiftModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="shiftModalTitle">シフト入力</h2>
+        <button class="close-btn" type="button" onclick="closeShiftModal()">✕</button>
+      </div>
+      <div id="existingShiftsArea"></div>
+      <form id="shiftForm" onsubmit="saveShift(event)">
+        <div class="field">
+          <label>勤務先</label>
+          <select class="select" id="sfJob" onchange="onShiftJobChange()" required></select>
+        </div>
+        <div id="presetArea" class="preset-list"></div>
+        <div class="row-2">
+          <div class="field">
+            <label>開始</label>
+            <input class="input" type="time" id="sfStart" required />
+          </div>
+          <div class="field">
+            <label>終了</label>
+            <input class="input" type="time" id="sfEnd" required />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>休憩（分）</label>
+            <input class="input" type="number" id="sfBreak" min="0" step="5" value="0" />
+          </div>
+          <div class="field">
+            <label>交通費（円）</label>
+            <input class="input" type="number" id="sfTransport" min="0" step="10" value="0" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>この日の時給（上書き）</label>
+            <input class="input" type="number" id="sfHourlyOverride" min="0" placeholder="勤務先の設定を使用" />
+          </div>
+          <div class="field">
+            <label>この日の日当（上書き）</label>
+            <input class="input" type="number" id="sfDailyOverride" min="0" placeholder="日当で計算する場合" />
+          </div>
+        </div>
+        <div class="field">
+          <label>メモ</label>
+          <input class="input" type="text" id="sfMemo" placeholder="任意" />
+        </div>
+        <div class="row-2">
+          <button class="btn btn-primary" type="submit">保存</button>
+          <button class="btn btn-ghost" type="button" onclick="applyLastShift()">直前と同じ</button>
+        </div>
+        <div id="shiftDeleteWrap" style="margin-top:8px;display:none;">
+          <button class="btn btn-danger btn-block" type="button" onclick="deleteEditingShift()">このシフトを削除</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 勤務先モーダル -->
+  <div class="modal-backdrop hidden" id="jobModal" onclick="if(event.target===this) closeJobModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="jobModalTitle">勤務先を追加</h2>
+        <button class="close-btn" type="button" onclick="closeJobModal()">✕</button>
+      </div>
+      <form id="jobForm" onsubmit="saveJob(event)">
+        <div class="field">
+          <label>勤務先名</label>
+          <input class="input" type="text" id="jfName" placeholder="例：倉庫バイト" required />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>表示カラー</label>
+            <input class="input" type="color" id="jfColor" value="#2563eb" style="height:40px;padding:3px;" />
+          </div>
+          <div class="field">
+            <label>交通費（1日・円）</label>
+            <input class="input" type="number" id="jfTransport" min="0" value="0" />
+          </div>
+        </div>
+
+        <label style="display:block;font-size:12px;font-weight:700;color:#374151;margin-bottom:4px;">給与タイプ</label>
+        <div class="seg">
+          <button type="button" id="payTypeHourly" class="active" onclick="setJobPayType('hourly')">時給制</button>
+          <button type="button" id="payTypeDaily" onclick="setJobPayType('daily')">日当制（日給）</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>時給（円）</label>
+            <input class="input" type="number" id="jfHourly" min="0" value="1200" />
+          </div>
+          <div class="field">
+            <label>日当（円）</label>
+            <input class="input" type="number" id="jfDaily" min="0" value="10000" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>締め曜日</label>
+            <select class="select" id="jfCloseDay"></select>
+          </div>
+          <div class="field">
+            <label>支払曜日（翌週）</label>
+            <select class="select" id="jfPayDay"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="jfNight" checked />
+            深夜割増（22:00〜05:00は+25%）※時給制のみ
+          </label>
+        </div>
+
+        <hr class="hr" />
+        <div class="field">
+          <label>よく使うシフトパターン</label>
+          <div id="jfPatterns"></div>
+          <button class="btn btn-ghost btn-sm btn-block" type="button" onclick="addPatternRow()">＋ パターンを追加</button>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">保存する</button>
+        <div id="jobDeleteWrap" style="margin-top:8px;display:none;">
+          <button class="btn btn-danger btn-block" type="button" onclick="deleteEditingJob()">この勤務先を削除</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DAYS = ['日', '月', '火', '水', '木', '金', '土'];
+    const STORAGE_KEY = 'shift_weekly_app_v2';
+
+    const DEFAULT_STATE = {
+      jobs: [
+        {
+          id: 'job_sample',
+          name: 'サンプルバイト',
+          color: '#2563eb',
+          payType: 'hourly',
+          hourlyWage: 1200,
+          dailyWage: 10000,
+          transport: 500,
+          closeDay: 3, // 水曜締め
+          payDay: 4,   // 翌週木曜払い
+          nightBonus: true,
+          patterns: [
+            { label: '早番', start: '09:00', end: '17:00', breakMin: 60 },
+            { label: '遅番', start: '17:00', end: '22:00', breakMin: 0 },
+            { label: '深夜', start: '22:00', end: '05:00', breakMin: 60 }
+          ]
+        }
+      ],
+      shifts: [],
+      lastShift: null
+    };
+
+    let state = loadState();
+    let currentTab = 'calendar';
+    let viewDate = new Date();
+    viewDate.setDate(1);
+    let selectedDateStr = null;
+    let editingShiftId = null;
+    let editingJobId = null;
+    let jobPayType = 'hourly';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.jobs)) parsed.jobs = [];
+        if (!Array.isArray(parsed.shifts)) parsed.shifts = [];
+        return parsed;
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+    function uid(prefix) {
+      return prefix + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+    }
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function toDateStr(d) {
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    }
+    function parseDateStr(s) {
+      const [y, m, d] = s.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+    function fmtYen(n) {
+      return '¥' + Math.round(n || 0).toLocaleString('ja-JP');
+    }
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function timeToMin(t) {
+      const [h, m] = (t || '00:00').split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function calcShiftMetrics(shift, job) {
+      if (!job) return { hours: 0, nightHours: 0, basePay: 0, transport: 0, totalPay: 0, isDaily: false };
+      let start = timeToMin(shift.start);
+      let end = timeToMin(shift.end);
+      if (end <= start) end += 1440;
+      const rawMin = Math.max(0, end - start);
+      const breakMin = Number(shift.breakMin) || 0;
+      const workMin = Math.max(0, rawMin - breakMin);
+
+      // 深夜時間(22:00-29:00)
+      let nightMin = 0;
+      const nightRanges = [[0, 300], [1320, 1740]];
+      for (const [ns, ne] of nightRanges) {
+        const os = Math.max(start, ns);
+        const oe = Math.min(end, ne);
+        if (oe > os) nightMin += (oe - os);
+      }
+      if (rawMin > 0 && breakMin > 0) {
+        nightMin = Math.max(0, nightMin - Math.round(breakMin * (nightMin / rawMin)));
+      }
+
+      const hours = workMin / 60;
+      const nightHours = nightMin / 60;
+      const transport = Number(shift.transport ?? job.transport ?? 0) || 0;
+
+      const hasDailyOverride = shift.dailyWageOverride !== null && shift.dailyWageOverride !== '' && shift.dailyWageOverride !== undefined;
+      const hasHourlyOverride = shift.hourlyWageOverride !== null && shift.hourlyWageOverride !== '' && shift.hourlyWageOverride !== undefined;
+
+      let basePay = 0;
+      let isDaily = false;
+      if (hasDailyOverride) {
+        basePay = Number(shift.dailyWageOverride) || 0;
+        isDaily = true;
+      } else if (!hasHourlyOverride && job.payType === 'daily') {
+        basePay = Number(job.dailyWage) || 0;
+        isDaily = true;
+      } else {
+        const hourly = hasHourlyOverride ? Number(shift.hourlyWageOverride) : (Number(job.hourlyWage) || 0);
+        basePay = hours * hourly;
+        if (job.nightBonus) basePay += nightHours * hourly * 0.25;
+      }
+      basePay = Math.round(basePay);
+      return { hours, nightHours, basePay, transport, totalPay: basePay + transport, isDaily };
+    }
+
+    // 締め曜日基準で「翌週の支払曜日」を返す
+    function getPayDateStr(dateStr, job) {
+      const d = parseDateStr(dateStr);
+      const closeDay = Number(job.closeDay ?? 3);
+      const payDay = Number(job.payDay ?? 4);
+      const diffToClose = (closeDay - d.getDay() + 7) % 7;
+      const closeDate = new Date(d.getFullYear(), d.getMonth(), d.getDate() + diffToClose);
+      // 翌週の支払曜日（締め日より必ず後）
+      let diffToPay = (payDay - closeDay + 7) % 7;
+      if (diffToPay === 0) diffToPay = 7;
+      const payDate = new Date(closeDate.getFullYear(), closeDate.getMonth(), closeDate.getDate() + diffToPay);
+      return { closeDateStr: toDateStr(closeDate), payDateStr: toDateStr(payDate) };
+    }
+
+    function getJob(id) { return state.jobs.find(j => j.id === id); }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('monthNav').style.visibility = tab === 'jobs' ? 'hidden' : 'visible';
+      document.getElementById('summaryBar').style.display = tab === 'jobs' ? 'none' : 'grid';
+      render();
+    }
+
+    function changeMonth(delta) {
+      viewDate.setMonth(viewDate.getMonth() + delta);
+      render();
+    }
+
+    function render() {
+      const y = viewDate.getFullYear();
+      const m = viewDate.getMonth();
+      document.getElementById('monthLabel').textContent = `${y}年${m + 1}月`;
+
+      // 表示月の集計
+      let monthPay = 0;
+      let monthHours = 0;
+      const payByDate = {};
+      for (const s of state.shifts) {
+        const job = getJob(s.jobId);
+        if (!job) continue;
+        const met = calcShiftMetrics(s, job);
+        const { payDateStr } = getPayDateStr(s.date, job);
+        payByDate[payDateStr] = (payByDate[payDateStr] || 0) + met.totalPay;
+
+        const sd = parseDateStr(s.date);
+        if (sd.getFullYear() === y && sd.getMonth() === m) {
+          monthHours += met.hours;
+        }
+        const pd = parseDateStr(payDateStr);
+        if (pd.getFullYear() === y && pd.getMonth() === m) {
+          monthPay += met.totalPay;
+        }
+      }
+      document.getElementById('sumMonthPay').textContent = fmtYen(monthPay);
+      document.getElementById('sumMonthHours').textContent = monthHours.toFixed(1) + 'h';
+
+      const main = document.getElementById('mainContent');
+      if (currentTab === 'calendar') renderCalendar(main, y, m, payByDate);
+      else if (currentTab === 'pay') renderPayTab(main, y, m);
+      else renderJobsTab(main);
+    }
+
+    function renderCalendar(main, y, m, payByDate) {
+      const first = new Date(y, m, 1);
+      const startDow = first.getDay();
+      const todayStr = toDateStr(new Date());
+
+      let html = `<div class="week-header">${DAYS.map(d => `<div>${d}</div>`).join('')}</div><div class="cal-grid">`;
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(y, m, 1 - startDow + i);
+        const ds = toDateStr(d);
+        const isOther = d.getMonth() !== m;
+        const isToday = ds === todayStr;
+        const dow = d.getDay();
+        const dayShifts = state.shifts.filter(s => s.date === ds);
+        const payAmt = payByDate[ds] || 0;
+
+        html += `<div class="cal-cell ${isOther ? 'other' : ''} ${isToday ? 'today' : ''}" onclick="openShiftModal('${ds}')">`;
+        html += `<div class="cal-date ${dow === 0 ? 'sun' : dow === 6 ? 'sat' : ''}"><span>${d.getDate()}</span></div>`;
+        if (payAmt > 0) {
+          html += `<div class="pay-badge">💰${Math.round(payAmt).toLocaleString()}</div>`;
+        }
+        for (const s of dayShifts.slice(0, 2)) {
+          const job = getJob(s.jobId);
+          if (!job) continue;
+          html += `<div class="shift-chip" style="background:${esc(job.color)}">${s.start} ${esc(job.name)}</div>`;
+        }
+        if (dayShifts.length > 2) {
+          html += `<div class="muted" style="font-size:9px;text-align:center;">+${dayShifts.length - 2}件</div>`;
+        }
+        html += `</div>`;
+      }
+      html += `</div>`;
+      main.innerHTML = html;
+    }
+
+    function renderPayTab(main, y, m) {
+      const groups = {};
+      for (const s of state.shifts) {
+        const job = getJob(s.jobId);
+        if (!job) continue;
+        const { closeDateStr, payDateStr } = getPayDateStr(s.date, job);
+        const pd = parseDateStr(payDateStr);
+        if (pd.getFullYear() !== y || pd.getMonth() !== m) continue;
+        const key = `${payDateStr}__${job.id}`;
+        if (!groups[key]) {
+          groups[key] = { payDateStr, closeDateStr, job, items: [], totalPay: 0, totalHours: 0 };
+        }
+        const met = calcShiftMetrics(s, job);
+        groups[key].items.push({ shift: s, met });
+        groups[key].totalPay += met.totalPay;
+        groups[key].totalHours += met.hours;
+      }
+
+      const list = Object.values(groups).sort((a, b) => a.payDateStr.localeCompare(b.payDateStr));
+      if (!list.length) {
+        main.innerHTML = `<div class="empty">${y}年${m + 1}月の支払予定はありません。<br>カレンダーからシフトを登録してください。</div>`;
+        return;
+      }
+
+      main.innerHTML = list.map(g => {
+        const pd = parseDateStr(g.payDateStr);
+        const cd = parseDateStr(g.closeDateStr);
+        const rows = g.items.sort((a, b) => a.shift.date.localeCompare(b.shift.date)).map(({ shift, met }) => {
+          const sd = parseDateStr(shift.date);
+          return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid #f3f4f6;font-size:12px;">
+            <div>
+              <strong>${sd.getMonth() + 1}/${sd.getDate()}(${DAYS[sd.getDay()]})</strong>
+              <span class="muted">${shift.start}〜${shift.end} (${met.hours.toFixed(1)}h)</span>
+              ${met.isDaily ? '<span class="badge badge-amber">日当</span>' : ''}
+            </div>
+            <div style="font-weight:700;">${fmtYen(met.totalPay)}</div>
+          </div>`;
+        }).join('');
+
+        return `<div class="card">
+          <div class="card-title">
+            <span style="display:flex;align-items:center;gap:6px;">
+              <span class="dot" style="background:${esc(g.job.color)}"></span>
+              ${esc(g.job.name)}
+            </span>
+            <span class="badge badge-amber">支給 ${pd.getMonth() + 1}/${pd.getDate()}(${DAYS[pd.getDay()]})</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+            <span class="muted">${cd.getMonth() + 1}/${cd.getDate()}(${DAYS[cd.getDay()]})締め / 合計 ${g.totalHours.toFixed(1)}h</span>
+            <span style="font-size:18px;font-weight:800;color:#1d4ed8;">${fmtYen(g.totalPay)}</span>
+          </div>
+          ${rows}
+        </div>`;
+      }).join('');
+    }
+
+    function renderJobsTab(main) {
+      let html = `<button class="btn btn-primary btn-block" style="margin-bottom:12px;" onclick="openJobModal(null)">＋ 勤務先を追加</button>`;
+      if (!state.jobs.length) {
+        html += `<div class="empty">勤務先がありません。</div>`;
+      } else {
+        for (const j of state.jobs) {
+          const wageText = j.payType === 'daily'
+            ? `日当 ${fmtYen(j.dailyWage)}（時給 ${fmtYen(j.hourlyWage)}）`
+            : `時給 ${fmtYen(j.hourlyWage)}（日当 ${fmtYen(j.dailyWage)}）`;
+          html += `<div class="card" onclick="openJobModal('${j.id}')" style="cursor:pointer;">
+            <div class="card-title">
+              <span style="display:flex;align-items:center;gap:8px;">
+                <span class="dot" style="background:${esc(j.color)}"></span>
+                ${esc(j.name)}
+              </span>
+              <span class="badge badge-blue">${j.payType === 'daily' ? '日当制' : '時給制'}</span>
+            </div>
+            <div class="muted">${wageText} / 交通費 ${fmtYen(j.transport)}</div>
+            <div class="muted" style="margin-top:4px;">毎週<strong>${DAYS[j.closeDay]}曜</strong>締め → 翌週<strong>${DAYS[j.payDay]}曜</strong>払い</div>
+          </div>`;
+        }
+      }
+      html += `<hr class="hr" />
+        <div class="card">
+          <div class="card-title">バックアップ</div>
+          <div class="row-2">
+            <button class="btn btn-ghost btn-sm" type="button" onclick="exportData()">JSON書き出し</button>
+            <label class="btn btn-ghost btn-sm" style="margin:0;cursor:pointer;">JSON読み込み<input type="file" accept=".json" onchange="importData(event)" style="display:none;" /></label>
+          </div>
+        </div>`;
+      main.innerHTML = html;
+    }
+
+    // シフトモーダル
+    function openShiftModal(dateStr, shiftId = null) {
+      if (!state.jobs.length) {
+        alert('先に「勤務先」タブから勤務先を登録してください。');
+        switchTab('jobs');
+        return;
+      }
+      selectedDateStr = dateStr;
+      editingShiftId = shiftId;
+      const d = parseDateStr(dateStr);
+      document.getElementById('shiftModalTitle').textContent = `${d.getMonth() + 1}/${d.getDate()}(${DAYS[d.getDay()]}) のシフト`;
+
+      const sel = document.getElementById('sfJob');
+      sel.innerHTML = state.jobs.map(j => `<option value="${j.id}">${esc(j.name)}</option>`).join('');
+
+      const dayShifts = state.shifts.filter(s => s.date === dateStr);
+      const area = document.getElementById('existingShiftsArea');
+      if (dayShifts.length) {
+        area.innerHTML = dayShifts.map(s => {
+          const j = getJob(s.jobId);
+          return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:6px;">
+            <div>
+              <span class="dot" style="background:${esc(j?.color || '#6b7280')}"></span>
+              <strong>${esc(j?.name || '不明')}</strong> ${s.start}〜${s.end}
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="openShiftModal('${dateStr}','${s.id}')">編集</button>
+          </div>`;
+        }).join('') + '<hr class="hr" />';
+      } else {
+        area.innerHTML = '';
+      }
+
+      if (shiftId) {
+        const s = state.shifts.find(x => x.id === shiftId);
+        if (s) {
+          sel.value = s.jobId;
+          document.getElementById('sfStart').value = s.start;
+          document.getElementById('sfEnd').value = s.end;
+          document.getElementById('sfBreak').value = s.breakMin ?? 0;
+          document.getElementById('sfTransport').value = s.transport ?? 0;
+          document.getElementById('sfHourlyOverride').value = s.hourlyWageOverride ?? '';
+          document.getElementById('sfDailyOverride').value = s.dailyWageOverride ?? '';
+          document.getElementById('sfMemo').value = s.memo || '';
+          document.getElementById('shiftDeleteWrap').style.display = 'block';
+        }
+      } else {
+        document.getElementById('sfStart').value = '09:00';
+        document.getElementById('sfEnd').value = '17:00';
+        document.getElementById('sfBreak').value = 60;
+        document.getElementById('sfHourlyOverride').value = '';
+        document.getElementById('sfDailyOverride').value = '';
+        document.getElementById('sfMemo').value = '';
+        document.getElementById('shiftDeleteWrap').style.display = 'none';
+        onShiftJobChange();
+      }
+      renderPresets();
+      document.getElementById('shiftModal').classList.remove('hidden');
+    }
+
+    function closeShiftModal() {
+      document.getElementById('shiftModal').classList.add('hidden');
+    }
+
+    function onShiftJobChange() {
+      const job = getJob(document.getElementById('sfJob').value);
+      if (job && !editingShiftId) {
+        document.getElementById('sfTransport').value = job.transport ?? 0;
+      }
+      renderPresets();
+    }
+
+    function renderPresets() {
+      const job = getJob(document.getElementById('sfJob').value);
+      const area = document.getElementById('presetArea');
+      if (!job || !job.patterns || !job.patterns.length) {
+        area.innerHTML = '';
+        return;
+      }
+      area.innerHTML = job.patterns.map((p, idx) =>
+        `<button type="button" class="preset-chip" onclick="applyPreset(${idx})">${esc(p.label)} ${p.start}-${p.end}</button>`
+      ).join('');
+    }
+
+    function applyPreset(idx) {
+      const job = getJob(document.getElementById('sfJob').value);
+      const p = job?.patterns?.[idx];
+      if (!p) return;
+      document.getElementById('sfStart').value = p.start;
+      document.getElementById('sfEnd').value = p.end;
+      document.getElementById('sfBreak').value = p.breakMin ?? 0;
+    }
+
+    function applyLastShift() {
+      if (!state.lastShift) return alert('直前のシフト履歴がありません。');
+      const s = state.lastShift;
+      if (getJob(s.jobId)) document.getElementById('sfJob').value = s.jobId;
+      document.getElementById('sfStart').value = s.start;
+      document.getElementById('sfEnd').value = s.end;
+      document.getElementById('sfBreak').value = s.breakMin ?? 0;
+      document.getElementById('sfTransport').value = s.transport ?? 0;
+      document.getElementById('sfHourlyOverride').value = s.hourlyWageOverride ?? '';
+      document.getElementById('sfDailyOverride').value = s.dailyWageOverride ?? '';
+      renderPresets();
+    }
+
+    function saveShift(e) {
+      e.preventDefault();
+      const obj = {
+        id: editingShiftId || uid('sh'),
+        date: selectedDateStr,
+        jobId: document.getElementById('sfJob').value,
+        start: document.getElementById('sfStart').value,
+        end: document.getElementById('sfEnd').value,
+        breakMin: Number(document.getElementById('sfBreak').value) || 0,
+        transport: Number(document.getElementById('sfTransport').value) || 0,
+        hourlyWageOverride: document.getElementById('sfHourlyOverride').value === '' ? null : Number(document.getElementById('sfHourlyOverride').value),
+        dailyWageOverride: document.getElementById('sfDailyOverride').value === '' ? null : Number(document.getElementById('sfDailyOverride').value),
+        memo: document.getElementById('sfMemo').value.trim()
+      };
+      if (editingShiftId) {
+        const idx = state.shifts.findIndex(x => x.id === editingShiftId);
+        if (idx >= 0) state.shifts[idx] = obj;
+      } else {
+        state.shifts.push(obj);
+      }
+      state.lastShift = obj;
+      saveState();
+      closeShiftModal();
+      render();
+    }
+
+    function deleteEditingShift() {
+      if (!editingShiftId) return;
+      state.shifts = state.shifts.filter(x => x.id !== editingShiftId);
+      saveState();
+      closeShiftModal();
+      render();
+    }
+
+    // 勤務先モーダル
+    function setJobPayType(type) {
+      jobPayType = type;
+      document.getElementById('payTypeHourly').classList.toggle('active', type === 'hourly');
+      document.getElementById('payTypeDaily').classList.toggle('active', type === 'daily');
+    }
+
+    function openJobModal(jobId) {
+      editingJobId = jobId;
+      const dayOpts = DAYS.map((d, i) => `<option value="${i}">${d}曜日</option>`).join('');
+      document.getElementById('jfCloseDay').innerHTML = dayOpts;
+      document.getElementById('jfPayDay').innerHTML = dayOpts;
+
+      const patWrap = document.getElementById('jfPatterns');
+      patWrap.innerHTML = '';
+
+      if (jobId) {
+        const j = getJob(jobId);
+        document.getElementById('jobModalTitle').textContent = '勤務先を編集';
+        document.getElementById('jfName').value = j.name;
+        document.getElementById('jfColor').value = j.color || '#2563eb';
+        document.getElementById('jfTransport').value = j.transport ?? 0;
+        document.getElementById('jfHourly').value = j.hourlyWage ?? 1200;
+        document.getElementById('jfDaily').value = j.dailyWage ?? 10000;
+        document.getElementById('jfCloseDay').value = j.closeDay ?? 3;
+        document.getElementById('jfPayDay').value = j.payDay ?? 4;
+        document.getElementById('jfNight').checked = j.nightBonus !== false;
+        setJobPayType(j.payType || 'hourly');
+        (j.patterns || []).forEach(p => addPatternRow(p));
+        document.getElementById('jobDeleteWrap').style.display = 'block';
+      } else {
+        document.getElementById('jobModalTitle').textContent = '勤務先を追加';
+        document.getElementById('jfName').value = '';
+        document.getElementById('jfColor').value = '#2563eb';
+        document.getElementById('jfTransport').value = 0;
+        document.getElementById('jfHourly').value = 1200;
+        document.getElementById('jfDaily').value = 10000;
+        document.getElementById('jfCloseDay').value = 3;
+        document.getElementById('jfPayDay').value = 4;
+        document.getElementById('jfNight').checked = true;
+        setJobPayType('hourly');
+        addPatternRow({ label: '早番', start: '09:00', end: '17:00', breakMin: 60 });
+        document.getElementById('jobDeleteWrap').style.display = 'none';
+      }
+      document.getElementById('jobModal').classList.remove('hidden');
+    }
+
+    function closeJobModal() {
+      document.getElementById('jobModal').classList.add('hidden');
+    }
+
+    function addPatternRow(p = { label: '', start: '09:00', end: '17:00', breakMin: 0 }) {
+      const wrap = document.getElementById('jfPatterns');
+      const div = document.createElement('div');
+      div.className = 'pattern-row';
+      div.innerHTML = `
+        <input class="input" type="text" placeholder="名前" value="${esc(p.label)}" />
+        <input class="input" type="time" value="${esc(p.start)}" />
+        <input class="input" type="time" value="${esc(p.end)}" />
+        <button class="btn btn-danger btn-sm" type="button" onclick="this.parentElement.remove()">✕</button>
+      `;
+      wrap.appendChild(div);
+    }
+
+    function saveJob(e) {
+      e.preventDefault();
+      const patterns = [];
+      document.querySelectorAll('#jfPatterns .pattern-row').forEach(row => {
+        const inputs = row.querySelectorAll('input');
+        const label = inputs[0].value.trim();
+        if (label) patterns.push({ label, start: inputs[1].value, end: inputs[2].value, breakMin: 0 });
+      });
+      const obj = {
+        id: editingJobId || uid('job'),
+        name: document.getElementById('jfName').value.trim(),
+        color: document.getElementById('jfColor').value,
+        payType: jobPayType,
+        hourlyWage: Number(document.getElementById('jfHourly').value) || 0,
+        dailyWage: Number(document.getElementById('jfDaily').value) || 0,
+        transport: Number(document.getElementById('jfTransport').value) || 0,
+        closeDay: Number(document.getElementById('jfCloseDay').value),
+        payDay: Number(document.getElementById('jfPayDay').value),
+        nightBonus: document.getElementById('jfNight').checked,
+        patterns
+      };
+      if (editingJobId) {
+        const idx = state.jobs.findIndex(j => j.id === editingJobId);
+        if (idx >= 0) state.jobs[idx] = obj;
+      } else {
+        state.jobs.push(obj);
+      }
+      saveState();
+      closeJobModal();
+      render();
+    }
+
+    function deleteEditingJob() {
+      if (!editingJobId) return;
+      if (!confirm('この勤務先を削除しますか？')) return;
+      state.jobs = state.jobs.filter(j => j.id !== editingJobId);
+      saveState();
+      closeJobModal();
+      render();
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `shift-weekly-backup-${toDateStr(new Date())}.json`;
+      a.click();
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.jobs) && Array.isArray(parsed.shifts)) {
+            state = parsed;
+            saveState();
+            render();
+            alert('読み込みました。');
+          } else {
+            alert('形式が正しくありません。');
+          }
+        } catch {
+          alert('読み込みに失敗しました。');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
