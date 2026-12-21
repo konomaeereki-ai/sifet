@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="週払いシフト" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%232563eb'/%3E%3Ctext x='50%25' y='56%25' font-size='90' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3E%E9%80%B1%3C/text%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%E7%AE%A1%E7%90%86%22%2C%22short_name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f4f6%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'40'%2520fill%3D'%25232563eb'%2F%253E%253Ctext%2520x%3D'50%2525'%2520y%3D'56%2525'%2520font-size%3D'96'%2520text-anchor%3D'middle'%2520dominant-baseline%3D'middle'%2520fill%3D'%2523ffffff'%2520font-family%3D'sans-serif'%2520font-weight%3D'bold'%253E%E9%80%B1%3C%2Ftext%253E%3C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%E7%AE%A1%E7%90%86%22%2C%22short_name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f4f6%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'40'%2520fill%3D'%232563eb'%2F%253E%253Ctext%2520x%3D'50%2525'%2520y%3D'56%2525'%2520font-size%3D'96'%2520text-anchor%3D'middle'%2520dominant-baseline%3D'middle'%2520fill%3D'%23ffffff'%2520font-family%3D'sans-serif'%2520font-weight%3D'bold'%253E%E9%80%B1%3C%2Ftext%3E%3C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -80,6 +80,52 @@
       padding: 4px 10px;
       font-weight: 700;
       cursor: pointer;
+    }
+    /* リマインダー警告バナー */
+    .remind-area {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px 0 10px;
+    }
+    .remind-area.show {
+      display: flex;
+    }
+    .remind-banner {
+      background: #dc2626;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(220,38,38,0.3);
+    }
+    .remind-banner.tomorrow {
+      background: #ea580c;
+      box-shadow: 0 2px 8px rgba(234,88,12,0.3);
+    }
+    .remind-title {
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .remind-sub {
+      font-size: 12px;
+      opacity: 0.95;
+      margin-top: 3px;
+    }
+    .remind-close {
+      border: none;
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
     }
     .summary-bar {
       display: grid;
@@ -290,7 +336,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-    /* スワイプ＆選択削除対応シフト行 */
     .swipe-item {
       position: relative;
       overflow: hidden;
@@ -466,13 +511,15 @@
 <body>
   <div class="app">
     <header class="header">
-      <h1 class="header-title">週払いシフト<span class="ver-tag">v5-mon</span></h1>
+      <h1 class="header-title">週払いシフト<span class="ver-tag">v6-remind</span></h1>
       <div class="month-nav" id="monthNav">
         <button class="month-btn" type="button" onclick="changeMonth(-1)">‹</button>
         <span id="monthLabel" style="font-weight:700;min-width:78px;text-align:center;"></span>
         <button class="month-btn" type="button" onclick="changeMonth(1)">›</button>
       </div>
     </header>
+
+    <div class="remind-area" id="remindArea"></div>
 
     <div class="summary-bar" id="summaryBar">
       <div class="summary-card">
@@ -672,6 +719,9 @@
     let editingShiftId = null;
     let editingJobId = null;
     let jobPayType = 'hourly';
+    let dismissedToday = false;
+    let dismissedTomorrow = false;
+    let remindTimer = null;
 
     function loadState() {
       try {
@@ -777,11 +827,80 @@
 
     function getJob(id) { return state.jobs.find(j => j.id === id); }
 
+    // リマインダー表示（当日・前日）
+    function renderReminders() {
+      const area = document.getElementById('remindArea');
+      if (!area) return;
+
+      const now = new Date();
+      const todayStr = toDateStr(now);
+      const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const tomorrowStr = toDateStr(tomorrow);
+      const hour = now.getHours();
+
+      const todayShifts = state.shifts.filter(s => s.date === todayStr);
+      const tomorrowShifts = state.shifts.filter(s => s.date === tomorrowStr);
+
+      let html = '';
+      if (todayShifts.length && !dismissedToday) {
+        const listText = todayShifts.map(s => {
+          const j = getJob(s.jobId);
+          return `${s.start}〜 ${esc(j?.name || '勤務先')}`;
+        }).join(' / ');
+        html += `<div class="remind-banner">
+          <div>
+            <div class="remind-title">仕事だバカ！</div>
+            <div class="remind-sub">今日：${listText}</div>
+          </div>
+          <button class="remind-close" type="button" onclick="dismissRemind('today')">閉じる</button>
+        </div>`;
+      }
+
+      if (tomorrowShifts.length && !dismissedTomorrow) {
+        const listText = tomorrowShifts.map(s => {
+          const j = getJob(s.jobId);
+          return `${s.start}〜 ${esc(j?.name || '勤務先')}`;
+        }).join(' / ');
+        const note = (hour >= 13 && hour < 18) ? '（13〜18時は消しても再表示）' : '';
+        html += `<div class="remind-banner tomorrow">
+          <div>
+            <div class="remind-title">確認しろバカ！</div>
+            <div class="remind-sub">明日：${listText} ${note}</div>
+          </div>
+          <button class="remind-close" type="button" onclick="dismissRemind('tomorrow')">閉じる</button>
+        </div>`;
+      }
+
+      area.innerHTML = html;
+      area.classList.toggle('show', html.length > 0);
+    }
+
+    function dismissRemind(type) {
+      if (type === 'today') {
+        dismissedToday = true;
+      } else {
+        dismissedTomorrow = true;
+        const h = new Date().getHours();
+        if (h >= 13 && h < 18) {
+          if (remindTimer) clearTimeout(remindTimer);
+          remindTimer = setTimeout(() => {
+            dismissedTomorrow = false;
+            renderReminders();
+          }, 30000);
+        }
+      }
+      renderReminders();
+    }
+
     function switchTab(tab) {
       currentTab = tab;
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.getElementById('monthNav').style.visibility = tab === 'jobs' ? 'hidden' : 'visible';
       document.getElementById('summaryBar').style.display = tab === 'jobs' ? 'none' : 'grid';
+      if (tab === 'calendar' || tab === 'pay') {
+        dismissedToday = false;
+        dismissedTomorrow = false;
+      }
       render();
     }
 
@@ -794,6 +913,8 @@
       const y = viewDate.getFullYear();
       const m = viewDate.getMonth();
       document.getElementById('monthLabel').textContent = `${y}年${m + 1}月`;
+
+      renderReminders();
 
       let monthPay = 0;
       let monthHours = 0;
