@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="週払いシフト" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%232563eb'/%3E%3Ctext x='50%25' y='56%25' font-size='90' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3E%E9%80%B1%3C/text%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%E7%AE%A1%E7%90%86%22%2C%22short_name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f4f6%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'40'%2520fill%3D'%25232563eb'%2F%253E%253Ctext%2520x%3D'50%2525'%2520y%3D'56%2525'%2520font-size%3D'96'%2520text-anchor%3D'middle'%2520dominant-baseline%3D'middle'%2520fill%3D'%2523ffffff'%2520font-family%3D'sans-serif'%2520font-weight%3D'bold'%253E%E9%80%B1%3C%2Ftext%3E%3C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%E7%AE%A1%E7%90%86%22%2C%22short_name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f4f6%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'40'%2520fill%3D'%25232563eb'%2F%253E%253Ctext%2520x%3D'50%2525'%2520y%3D'56%2525'%2520font-size%3D'96'%2520text-anchor%3D'middle'%2520dominant-baseline%3D'middle'%2520fill%3D'%2523ffffff'%2520font-family%3D'sans-serif'%2520font-weight%3D'bold'%253E%E9%80%B1%3C%2Ftext%253E%3C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -214,6 +214,7 @@
     }
     .btn-primary { background: #2563eb; color: #fff; }
     .btn-danger { background: #fee2e2; color: #dc2626; }
+    .btn-danger-solid { background: #dc2626; color: #fff; }
     .btn-ghost { background: #f3f4f6; color: #374151; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
     .btn-block { width: 100%; }
@@ -288,6 +289,58 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+    }
+    /* スワイプ＆選択削除対応シフト行 */
+    .swipe-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      border: 1px solid #e5e7eb;
+      background: #dc2626;
+    }
+    .swipe-delete-bg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 78px;
+      background: #dc2626;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .swipe-content {
+      position: relative;
+      z-index: 2;
+      background: #f9fafb;
+      padding: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.18s ease, background-color 0.15s ease;
+      touch-action: pan-y;
+    }
+    .swipe-item.selected .swipe-content {
+      background: #eff6ff;
+      box-shadow: inset 0 0 0 2px #2563eb;
+    }
+    .swipe-main {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .swipe-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
     }
     .bottom-nav {
       position: fixed;
@@ -413,7 +466,7 @@
 <body>
   <div class="app">
     <header class="header">
-      <h1 class="header-title">週払いシフト<span class="ver-tag">v4-wed</span></h1>
+      <h1 class="header-title">週払いシフト<span class="ver-tag">v5-mon</span></h1>
       <div class="month-nav" id="monthNav">
         <button class="month-btn" type="button" onclick="changeMonth(-1)">‹</button>
         <span id="monthLabel" style="font-weight:700;min-width:78px;text-align:center;"></span>
@@ -583,7 +636,7 @@
 
   <script>
     const DAYS = ['日', '月', '火', '水', '木', '金', '土'];
-    const WEEK_START = 3; // 3 = 水曜始まり
+    const WEEK_START = 1; // 1 = 月曜始まり
     const STORAGE_KEY = 'shift_weekly_app_v2';
 
     const DEFAULT_STATE = {
@@ -615,6 +668,7 @@
     let viewDate = new Date();
     viewDate.setDate(1);
     let selectedDateStr = null;
+    let selectedShiftId = null;
     let editingShiftId = null;
     let editingJobId = null;
     let jobPayType = 'hourly';
@@ -900,6 +954,99 @@
       main.innerHTML = html;
     }
 
+    function renderExistingShiftsList(dateStr) {
+      const dayShifts = state.shifts.filter(s => s.date === dateStr);
+      const area = document.getElementById('existingShiftsArea');
+      if (!dayShifts.length) {
+        area.innerHTML = '';
+        return;
+      }
+
+      const itemsHtml = dayShifts.map(s => {
+        const j = getJob(s.jobId);
+        const isSelected = selectedShiftId === s.id;
+        return `<div class="swipe-item ${isSelected ? 'selected' : ''}" data-shift-id="${s.id}">
+          <button class="swipe-delete-bg" type="button" onclick="deleteShiftById('${s.id}')">削除</button>
+          <div class="swipe-content">
+            <div class="swipe-main" onclick="selectShiftRow('${s.id}')">
+              <span class="dot" style="background:${esc(j?.color || '#6b7280')}"></span>
+              <strong>${esc(j?.name || '不明')}</strong> ${s.start}〜${s.end}
+            </div>
+            <div class="swipe-actions">
+              ${isSelected ? `<button class="btn btn-danger-solid btn-sm" type="button" onclick="deleteShiftById('${s.id}')">削除</button>` : ''}
+              <button class="btn btn-ghost btn-sm" type="button" onclick="openShiftModal('${dateStr}','${s.id}')">編集</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      area.innerHTML = `<div class="muted" style="margin-bottom:6px;">タップで選択して削除 / 左スワイプで削除</div>${itemsHtml}<hr class="hr" />`;
+      bindSwipeHandlers(area);
+    }
+
+    function bindSwipeHandlers(container) {
+      container.querySelectorAll('.swipe-item').forEach(item => {
+        const content = item.querySelector('.swipe-content');
+        let startX = 0;
+        let startY = 0;
+        let currentX = 0;
+        let swiping = false;
+        let moved = false;
+
+        content.addEventListener('touchstart', e => {
+          if (e.touches.length !== 1) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          currentX = 0;
+          swiping = false;
+          moved = false;
+          content.style.transition = 'none';
+        }, { passive: true });
+
+        content.addEventListener('touchmove', e => {
+          if (e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (!swiping && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+            swiping = true;
+          }
+          if (!swiping) return;
+          moved = true;
+          currentX = Math.max(-96, Math.min(0, dx));
+          content.style.transform = `translateX(${currentX}px)`;
+        }, { passive: true });
+
+        const finishSwipe = () => {
+          content.style.transition = 'transform 0.18s ease, background-color 0.15s ease';
+          if (moved && currentX <= -48) {
+            content.style.transform = 'translateX(-78px)';
+          } else {
+            content.style.transform = 'translateX(0px)';
+          }
+        };
+
+        content.addEventListener('touchend', finishSwipe);
+        content.addEventListener('touchcancel', finishSwipe);
+      });
+    }
+
+    function selectShiftRow(shiftId) {
+      selectedShiftId = selectedShiftId === shiftId ? null : shiftId;
+      renderExistingShiftsList(selectedDateStr);
+    }
+
+    function deleteShiftById(shiftId) {
+      state.shifts = state.shifts.filter(x => x.id !== shiftId);
+      if (selectedShiftId === shiftId) selectedShiftId = null;
+      if (editingShiftId === shiftId) {
+        editingShiftId = null;
+        document.getElementById('shiftDeleteWrap').style.display = 'none';
+      }
+      saveState();
+      renderExistingShiftsList(selectedDateStr);
+      render();
+    }
+
     function openShiftModal(dateStr, shiftId = null) {
       if (!state.jobs.length) {
         alert('先に「勤務先」タブから勤務先を登録してください。');
@@ -908,28 +1055,14 @@
       }
       selectedDateStr = dateStr;
       editingShiftId = shiftId;
+      selectedShiftId = shiftId;
       const d = parseDateStr(dateStr);
       document.getElementById('shiftModalTitle').textContent = `${d.getMonth() + 1}/${d.getDate()}(${DAYS[d.getDay()]}) のシフト`;
 
       const sel = document.getElementById('sfJob');
       sel.innerHTML = state.jobs.map(j => `<option value="${j.id}">${esc(j.name)}</option>`).join('');
 
-      const dayShifts = state.shifts.filter(s => s.date === dateStr);
-      const area = document.getElementById('existingShiftsArea');
-      if (dayShifts.length) {
-        area.innerHTML = dayShifts.map(s => {
-          const j = getJob(s.jobId);
-          return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:6px;">
-            <div>
-              <span class="dot" style="background:${esc(j?.color || '#6b7280')}"></span>
-              <strong>${esc(j?.name || '不明')}</strong> ${s.start}〜${s.end}
-            </div>
-            <button class="btn btn-ghost btn-sm" type="button" onclick="openShiftModal('${dateStr}','${s.id}')">編集</button>
-          </div>`;
-        }).join('') + '<hr class="hr" />';
-      } else {
-        area.innerHTML = '';
-      }
+      renderExistingShiftsList(dateStr);
 
       if (shiftId) {
         const s = state.shifts.find(x => x.id === shiftId);
@@ -959,6 +1092,7 @@
     }
 
     function closeShiftModal() {
+      selectedShiftId = null;
       document.getElementById('shiftModal').classList.add('hidden');
     }
 
@@ -1032,10 +1166,8 @@
 
     function deleteEditingShift() {
       if (!editingShiftId) return;
-      state.shifts = state.shifts.filter(x => x.id !== editingShiftId);
-      saveState();
+      deleteShiftById(editingShiftId);
       closeShiftModal();
-      render();
     }
 
     function setJobPayType(type) {
