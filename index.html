@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="週払いシフト" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%232563eb'/%3E%3Ctext x='50%25' y='56%25' font-size='90' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3E%E9%80%B1%3C/text%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%E7%AE%A1%E7%90%86%22%2C%22short_name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f4f6%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'40'%2520fill%3D'%25232563eb'%2F%253E%253Ctext%2520x%3D'50%2525'%2520y%3D'56%2525'%2520font-size%3D'96'%2520text-anchor%3D'middle'%2520dominant-baseline%3D'middle'%2520fill%3D'%2523ffffff'%2520font-family%3D'sans-serif'%2520font-weight%3D'bold'%253E%E9%80%B1%3C%2Ftext%3E%3C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%E7%AE%A1%E7%90%86%22%2C%22short_name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f4f6%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'40'%2520fill%3D'%25232563eb'%2F%253E%253Ctext%2520x%3D'50%2525'%2520y%3D'56%2525'%2520font-size%3D'96'%2520text-anchor%3D'middle'%2520dominant-baseline%3D'middle'%2520fill%3D'%23ffffff'%2520font-family%3D'sans-serif'%2520font-weight%3D'bold'%3E%E9%80%B1%3C%2Ftext%3E%3C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -96,14 +96,19 @@
       border-radius: 10px;
       padding: 10px 12px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 8px;
       box-shadow: 0 2px 8px rgba(220,38,38,0.3);
     }
     .remind-banner.tomorrow {
       background: #ea580c;
       box-shadow: 0 2px 8px rgba(234,88,12,0.3);
+    }
+    .remind-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
     .remind-title {
       font-size: 15px;
@@ -113,24 +118,39 @@
     .remind-sub {
       font-size: 12px;
       opacity: 0.95;
-      margin-top: 3px;
+      margin-top: 2px;
+    }
+    .remind-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .remind-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(0,0,0,0.16);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 12px;
     }
     .remind-check {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.22);
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
+      padding: 5px 8px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
       user-select: none;
     }
     .remind-check input {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       margin: 0;
       cursor: pointer;
       accent-color: #ffffff;
@@ -246,6 +266,11 @@
       margin-bottom: 10px;
       width: 100%;
     }
+    .card.received {
+      background: #f9fafb;
+      border-color: #d1d5db;
+      opacity: 0.85;
+    }
     .card-title {
       font-size: 14px;
       font-weight: 700;
@@ -343,6 +368,11 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+    }
+    .preset-chip.alt {
+      border-color: #fde68a;
+      background: #fffbeb;
+      color: #b45309;
     }
     .swipe-item {
       position: relative;
@@ -500,6 +530,7 @@
     }
     .badge-blue { background: #dbeafe; color: #1d4ed8; }
     .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-green { background: #dcfce7; color: #15803d; }
     .muted { color: #6b7280; font-size: 12px; }
     .empty { text-align: center; color: #9ca3af; padding: 24px 12px; font-size: 13px; }
     .pattern-row {
@@ -514,12 +545,29 @@
       border-top: 1px solid #e5e7eb;
       margin: 12px 0;
     }
+    .receive-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+      cursor: pointer;
+      user-select: none;
+    }
+    .receive-toggle input {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: #16a34a;
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="header">
-      <h1 class="header-title">週払いシフト<span class="ver-tag">v7-check</span></h1>
+      <h1 class="header-title">週払いシフト<span class="ver-tag">v8-all</span></h1>
       <div class="month-nav" id="monthNav">
         <button class="month-btn" type="button" onclick="changeMonth(-1)">‹</button>
         <span id="monthLabel" style="font-weight:700;min-width:78px;text-align:center;"></span>
@@ -564,6 +612,9 @@
         <h2 class="modal-title" id="shiftModalTitle">シフト入力</h2>
         <button class="close-btn" type="button" onclick="closeShiftModal()">✕</button>
       </div>
+      <div style="margin-bottom:10px;">
+        <button class="btn btn-ghost btn-sm btn-block" type="button" onclick="copyPrevWeekShifts()">📅 前週のシフトをこの日に複製</button>
+      </div>
       <div id="existingShiftsArea"></div>
       <form id="shiftForm" onsubmit="saveShift(event)">
         <div class="field">
@@ -571,6 +622,7 @@
           <select class="select" id="sfJob" onchange="onShiftJobChange()" required></select>
         </div>
         <div id="presetArea" class="preset-list"></div>
+        <div id="wagePresetArea" class="preset-list"></div>
         <div class="row-2">
           <div class="field">
             <label>開始</label>
@@ -651,9 +703,13 @@
             <input class="input" type="number" id="jfHourly" min="0" value="1200" />
           </div>
           <div class="field">
-            <label>日当（円）</label>
-            <input class="input" type="number" id="jfDaily" min="0" value="10000" />
+            <label>研修時給（円）</label>
+            <input class="input" type="number" id="jfTrainingHourly" min="0" value="1050" />
           </div>
+        </div>
+        <div class="field">
+          <label>日当（円）</label>
+          <input class="input" type="number" id="jfDaily" min="0" value="10000" />
         </div>
 
         <div class="row-2">
@@ -702,6 +758,7 @@
           color: '#2563eb',
           payType: 'hourly',
           hourlyWage: 1200,
+          trainingWage: 1050,
           dailyWage: 10000,
           transport: 500,
           closeDay: 3, // 水曜締め
@@ -716,7 +773,8 @@
       ],
       shifts: [],
       lastShift: null,
-      checkedReminders: {}
+      checkedReminders: {},
+      receivedPayments: {}
     };
 
     let state = loadState();
@@ -738,6 +796,7 @@
         if (!Array.isArray(parsed.jobs)) parsed.jobs = [];
         if (!Array.isArray(parsed.shifts)) parsed.shifts = [];
         if (!parsed.checkedReminders || typeof parsed.checkedReminders !== 'object') parsed.checkedReminders = {};
+        if (!parsed.receivedPayments || typeof parsed.receivedPayments !== 'object') parsed.receivedPayments = {};
         return parsed;
       } catch {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -763,7 +822,6 @@
     function esc(s) {
       return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
-
     function timeToMin(t) {
       const [h, m] = (t || '00:00').split(':').map(Number);
       return h * 60 + m;
@@ -834,6 +892,43 @@
 
     function getJob(id) { return state.jobs.find(j => j.id === id); }
 
+    function isShiftChecked(shift, prefix) {
+      return Boolean(state.checkedReminders[`${prefix}_${shift.date}`] || state.checkedReminders[`shift_${shift.id}`]);
+    }
+
+    function renderReminderGroup({ title, sub, shifts, prefix, bannerClass }) {
+      const dayKey = `${prefix}_${shifts[0].date}`;
+      const dayChecked = Boolean(state.checkedReminders[dayKey]);
+      const uncheckedShifts = shifts.filter(s => !state.checkedReminders[`shift_${s.id}`]);
+      if (dayChecked || !uncheckedShifts.length) return '';
+
+      const itemsHtml = uncheckedShifts.map(s => {
+        const j = getJob(s.jobId);
+        const sKey = `shift_${s.id}`;
+        return `<div class="remind-item">
+          <div>${s.start}〜${s.end} <strong>${esc(j?.name || '勤務先')}</strong></div>
+          <label class="remind-check">
+            <input type="checkbox" onchange="toggleReminderCheck('${esc(sKey)}', this.checked)" />
+            この件確認
+          </label>
+        </div>`;
+      }).join('');
+
+      return `<div class="remind-banner ${bannerClass}">
+        <div class="remind-top">
+          <div>
+            <div class="remind-title">${title}</div>
+            <div class="remind-sub">${sub}</div>
+          </div>
+          <label class="remind-check">
+            <input type="checkbox" onchange="toggleReminderCheck('${esc(dayKey)}', this.checked)" />
+            まとめて確認
+          </label>
+        </div>
+        <div class="remind-list">${itemsHtml}</div>
+      </div>`;
+    }
+
     function renderReminders() {
       const area = document.getElementById('remindArea');
       if (!area) return;
@@ -847,43 +942,25 @@
       const todayShifts = state.shifts.filter(s => s.date === todayStr);
       const tomorrowShifts = state.shifts.filter(s => s.date === tomorrowStr);
 
-      const todayKey = `today_${todayStr}`;
-      const tomorrowKey = `tomorrow_${tomorrowStr}`;
-
       let html = '';
-      if (todayShifts.length && !state.checkedReminders[todayKey]) {
-        const listText = todayShifts.map(s => {
-          const j = getJob(s.jobId);
-          return `${s.start}〜 ${esc(j?.name || '勤務先')}`;
-        }).join(' / ');
-        html += `<div class="remind-banner">
-          <div>
-            <div class="remind-title">仕事だバカ！</div>
-            <div class="remind-sub">今日：${listText}</div>
-          </div>
-          <label class="remind-check">
-            <input type="checkbox" onchange="toggleReminderCheck('${esc(todayKey)}', this.checked)" />
-            確認した
-          </label>
-        </div>`;
+      if (todayShifts.length) {
+        html += renderReminderGroup({
+          title: '仕事だバカ！',
+          sub: `今日（${todayStr}）のシフト`,
+          shifts: todayShifts,
+          prefix: 'today',
+          bannerClass: ''
+        });
       }
-
-      if (tomorrowShifts.length && !state.checkedReminders[tomorrowKey]) {
-        const listText = tomorrowShifts.map(s => {
-          const j = getJob(s.jobId);
-          return `${s.start}〜 ${esc(j?.name || '勤務先')}`;
-        }).join(' / ');
+      if (tomorrowShifts.length) {
         const note = (hour >= 13 && hour < 18) ? '（13〜18時）' : '';
-        html += `<div class="remind-banner tomorrow">
-          <div>
-            <div class="remind-title">確認しろバカ！</div>
-            <div class="remind-sub">明日：${listText} ${note}</div>
-          </div>
-          <label class="remind-check">
-            <input type="checkbox" onchange="toggleReminderCheck('${esc(tomorrowKey)}', this.checked)" />
-            確認した
-          </label>
-        </div>`;
+        html += renderReminderGroup({
+          title: '確認しろバカ！',
+          sub: `明日（${tomorrowStr}）のシフト ${note}`,
+          shifts: tomorrowShifts,
+          prefix: 'tomorrow',
+          bannerClass: 'tomorrow'
+        });
       }
 
       area.innerHTML = html;
@@ -891,13 +968,25 @@
     }
 
     function toggleReminderCheck(key, checked) {
-      if (checked) {
-        state.checkedReminders[key] = true;
-      } else {
-        delete state.checkedReminders[key];
-      }
+      if (checked) state.checkedReminders[key] = true;
+      else delete state.checkedReminders[key];
       saveState();
       renderReminders();
+    }
+
+    function resetAllReminderChecks() {
+      if (!confirm('確認済みのリマインダーチェックをすべて解除しますか？')) return;
+      state.checkedReminders = {};
+      saveState();
+      renderReminders();
+      alert('確認済みチェックを解除しました。');
+    }
+
+    function toggleReceivedPayment(key, checked) {
+      if (checked) state.receivedPayments[key] = true;
+      else delete state.receivedPayments[key];
+      saveState();
+      render();
     }
 
     function switchTab(tab) {
@@ -1000,7 +1089,7 @@
         if (pd.getFullYear() !== y || pd.getMonth() !== m) continue;
         const key = `${payDateStr}__${job.id}`;
         if (!groups[key]) {
-          groups[key] = { payDateStr, closeDateStr, job, items: [], totalPay: 0, totalHours: 0 };
+          groups[key] = { key, payDateStr, closeDateStr, job, items: [], totalPay: 0, totalHours: 0 };
         }
         const met = calcShiftMetrics(s, job);
         groups[key].items.push({ shift: s, met });
@@ -1017,6 +1106,7 @@
       main.innerHTML = list.map(g => {
         const pd = parseDateStr(g.payDateStr);
         const cd = parseDateStr(g.closeDateStr);
+        const isReceived = Boolean(state.receivedPayments[g.key]);
         const rows = g.items.sort((a, b) => a.shift.date.localeCompare(b.shift.date)).map(({ shift, met }) => {
           const sd = parseDateStr(shift.date);
           return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid #f3f4f6;font-size:12px;">
@@ -1029,17 +1119,26 @@
           </div>`;
         }).join('');
 
-        return `<div class="card">
+        return `<div class="card ${isReceived ? 'received' : ''}">
           <div class="card-title">
             <span style="display:flex;align-items:center;gap:6px;">
               <span class="dot" style="background:${esc(g.job.color)}"></span>
               ${esc(g.job.name)}
             </span>
-            <span class="badge badge-amber">支給 ${pd.getMonth() + 1}/${pd.getDate()}(${DAYS[pd.getDay()]})</span>
+            <span style="display:flex;align-items:center;gap:6px;">
+              ${isReceived ? '<span class="badge badge-green">受取済</span>' : '<span class="badge badge-amber">未受取</span>'}
+              <span class="badge badge-amber">支給 ${pd.getMonth() + 1}/${pd.getDate()}(${DAYS[pd.getDay()]})</span>
+            </span>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <span class="muted">${cd.getMonth() + 1}/${cd.getDate()}(${DAYS[cd.getDay()]})締め / 合計 ${g.totalHours.toFixed(1)}h</span>
-            <span style="font-size:18px;font-weight:800;color:#1d4ed8;">${fmtYen(g.totalPay)}</span>
+            <span style="font-size:18px;font-weight:800;color:${isReceived ? '#15803d' : '#1d4ed8'};">${fmtYen(g.totalPay)}</span>
+          </div>
+          <div style="margin-bottom:6px;">
+            <label class="receive-toggle">
+              <input type="checkbox" ${isReceived ? 'checked' : ''} onchange="toggleReceivedPayment('${esc(g.key)}', this.checked)" />
+              受取済みとして記録
+            </label>
           </div>
           ${rows}
         </div>`;
@@ -1053,8 +1152,8 @@
       } else {
         for (const j of state.jobs) {
           const wageText = j.payType === 'daily'
-            ? `日当 ${fmtYen(j.dailyWage)}（時給 ${fmtYen(j.hourlyWage)}）`
-            : `時給 ${fmtYen(j.hourlyWage)}（日当 ${fmtYen(j.dailyWage)}）`;
+            ? `日当 ${fmtYen(j.dailyWage)}（時給 ${fmtYen(j.hourlyWage)} / 研修 ${fmtYen(j.trainingWage ?? 1050)}）`
+            : `時給 ${fmtYen(j.hourlyWage)}（研修 ${fmtYen(j.trainingWage ?? 1050)} / 日当 ${fmtYen(j.dailyWage)}）`;
           html += `<div class="card" onclick="openJobModal('${j.id}')" style="cursor:pointer;">
             <div class="card-title">
               <span style="display:flex;align-items:center;gap:8px;">
@@ -1070,13 +1169,36 @@
       }
       html += `<hr class="hr" />
         <div class="card">
-          <div class="card-title">バックアップ</div>
-          <div class="row-2">
+          <div class="card-title">バックアップ・管理</div>
+          <div class="row-2" style="margin-bottom:8px;">
             <button class="btn btn-ghost btn-sm" type="button" onclick="exportData()">JSON書き出し</button>
             <label class="btn btn-ghost btn-sm" style="margin:0;cursor:pointer;">JSON読み込み<input type="file" accept=".json" onchange="importData(event)" style="display:none;" /></label>
           </div>
+          <button class="btn btn-danger btn-sm btn-block" type="button" onclick="resetAllReminderChecks()">確認済みリマインダーを一括解除</button>
         </div>`;
       main.innerHTML = html;
+    }
+
+    function copyPrevWeekShifts() {
+      if (!selectedDateStr) return;
+      const targetDate = parseDateStr(selectedDateStr);
+      const prevDate = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate() - 7);
+      const prevStr = toDateStr(prevDate);
+      const prevShifts = state.shifts.filter(s => s.date === prevStr);
+      if (!prevShifts.length) {
+        alert(`前週（${prevStr}）に複製できるシフトがありません。`);
+        return;
+      }
+      const created = prevShifts.map(s => ({
+        ...s,
+        id: uid('sh'),
+        date: selectedDateStr
+      }));
+      state.shifts.push(...created);
+      saveState();
+      renderExistingShiftsList(selectedDateStr);
+      render();
+      alert(`${created.length}件のシフトを複製しました。`);
     }
 
     function renderExistingShiftsList(dateStr) {
@@ -1162,6 +1284,7 @@
 
     function deleteShiftById(shiftId) {
       state.shifts = state.shifts.filter(x => x.id !== shiftId);
+      delete state.checkedReminders[`shift_${shiftId}`];
       if (selectedShiftId === shiftId) selectedShiftId = null;
       if (editingShiftId === shiftId) {
         editingShiftId = null;
@@ -1213,6 +1336,7 @@
         onShiftJobChange();
       }
       renderPresets();
+      renderWagePresets();
       document.getElementById('shiftModal').classList.remove('hidden');
     }
 
@@ -1227,6 +1351,7 @@
         document.getElementById('sfTransport').value = job.transport ?? 0;
       }
       renderPresets();
+      renderWagePresets();
     }
 
     function renderPresets() {
@@ -1239,6 +1364,35 @@
       area.innerHTML = job.patterns.map((p, idx) =>
         `<button type="button" class="preset-chip" onclick="applyPreset(${idx})">${esc(p.label)} ${p.start}-${p.end}</button>`
       ).join('');
+    }
+
+    function renderWagePresets() {
+      const job = getJob(document.getElementById('sfJob').value);
+      const area = document.getElementById('wagePresetArea');
+      if (!job) {
+        area.innerHTML = '';
+        return;
+      }
+      const trainingWage = Number(job.trainingWage ?? 1050);
+      area.innerHTML = `
+        <button type="button" class="preset-chip alt" onclick="applyWagePreset('normal')">通常（${fmtYen(job.hourlyWage)}）</button>
+        <button type="button" class="preset-chip alt" onclick="applyWagePreset('training')">研修（${fmtYen(trainingWage)}）</button>
+        <button type="button" class="preset-chip alt" onclick="applyWagePreset('daily')">日当（${fmtYen(job.dailyWage)}）</button>
+      `;
+    }
+
+    function applyWagePreset(mode) {
+      const job = getJob(document.getElementById('sfJob').value);
+      if (!job) return;
+      if (mode === 'normal') {
+        document.getElementById('sfHourlyOverride').value = '';
+        document.getElementById('sfDailyOverride').value = '';
+      } else if (mode === 'training') {
+        document.getElementById('sfHourlyOverride').value = Number(job.trainingWage ?? 1050);
+        document.getElementById('sfDailyOverride').value = '';
+      } else if (mode === 'daily') {
+        document.getElementById('sfDailyOverride').value = Number(job.dailyWage ?? 10000);
+      }
     }
 
     function applyPreset(idx) {
@@ -1261,6 +1415,7 @@
       document.getElementById('sfHourlyOverride').value = s.hourlyWageOverride ?? '';
       document.getElementById('sfDailyOverride').value = s.dailyWageOverride ?? '';
       renderPresets();
+      renderWagePresets();
     }
 
     function saveShift(e) {
@@ -1317,6 +1472,7 @@
         document.getElementById('jfColor').value = j.color || '#2563eb';
         document.getElementById('jfTransport').value = j.transport ?? 0;
         document.getElementById('jfHourly').value = j.hourlyWage ?? 1200;
+        document.getElementById('jfTrainingHourly').value = j.trainingWage ?? 1050;
         document.getElementById('jfDaily').value = j.dailyWage ?? 10000;
         document.getElementById('jfCloseDay').value = j.closeDay ?? 3;
         document.getElementById('jfPayDay').value = j.payDay ?? 4;
@@ -1330,6 +1486,7 @@
         document.getElementById('jfColor').value = '#2563eb';
         document.getElementById('jfTransport').value = 0;
         document.getElementById('jfHourly').value = 1200;
+        document.getElementById('jfTrainingHourly').value = 1050;
         document.getElementById('jfDaily').value = 10000;
         document.getElementById('jfCloseDay').value = 3;
         document.getElementById('jfPayDay').value = 4;
@@ -1372,6 +1529,7 @@
         color: document.getElementById('jfColor').value,
         payType: jobPayType,
         hourlyWage: Number(document.getElementById('jfHourly').value) || 0,
+        trainingWage: Number(document.getElementById('jfTrainingHourly').value) || 0,
         dailyWage: Number(document.getElementById('jfDaily').value) || 0,
         transport: Number(document.getElementById('jfTransport').value) || 0,
         closeDay: Number(document.getElementById('jfCloseDay').value),
@@ -1417,6 +1575,7 @@
           if (Array.isArray(parsed.jobs) && Array.isArray(parsed.shifts)) {
             state = parsed;
             if (!state.checkedReminders || typeof state.checkedReminders !== 'object') state.checkedReminders = {};
+            if (!state.receivedPayments || typeof state.receivedPayments !== 'object') state.receivedPayments = {};
             saveState();
             render();
             alert('読み込みました。');
