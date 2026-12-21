@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="週払いシフト" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%232563eb'/%3E%3Ctext x='50%25' y='56%25' font-size='90' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3E%E9%80%B1%3C/text%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%E7%AE%A1%E7%90%86%22%2C%22short_name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f4f6%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'40'%2520fill%3D'%25232563eb'%2F%253E%253Ctext%2520x%3D'50%2525'%2520y%3D'56%2525'%2520font-size%3D'96'%2520text-anchor%3D'middle'%2520dominant-baseline%3D'middle'%2520fill%3D'%2523ffffff'%2520font-family%3D'sans-serif'%2520font-weight%3D'bold'%253E%25E9%2580%B1%3C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%E7%AE%A1%E7%90%86%22%2C%22short_name%22%3A%22%E9%80%B1%E6%89%95%E3%81%84%E3%82%B7%E3%83%95%E3%83%88%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f4f6%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'40'%2520fill%3D'%25232563eb'%2F%253E%253Ctext%2520x%3D'50%2525'%2520y%3D'56%2525'%2520font-size%3D'96'%2520text-anchor%3D'middle'%2520dominant-baseline%3D'middle'%2520fill%3D'%2523ffffff'%2520font-family%3D'sans-serif'%2520font-weight%3D'bold'%253E%E9%80%B1%3C%2Ftext%3E%3C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -60,6 +60,12 @@
       font-size: 16px;
       font-weight: 700;
       margin: 0;
+    }
+    .ver-tag {
+      font-size: 10px;
+      opacity: 0.85;
+      margin-left: 6px;
+      font-weight: 600;
     }
     .month-nav {
       display: flex;
@@ -407,7 +413,7 @@
 <body>
   <div class="app">
     <header class="header">
-      <h1 class="header-title">週払いシフト</h1>
+      <h1 class="header-title">週払いシフト<span class="ver-tag">v4-wed</span></h1>
       <div class="month-nav" id="monthNav">
         <button class="month-btn" type="button" onclick="changeMonth(-1)">‹</button>
         <span id="monthLabel" style="font-weight:700;min-width:78px;text-align:center;"></span>
@@ -660,7 +666,6 @@
       const breakMin = Number(shift.breakMin) || 0;
       const workMin = Math.max(0, rawMin - breakMin);
 
-      // 深夜時間(22:00-29:00)
       let nightMin = 0;
       const nightRanges = [[0, 300], [1320, 1740]];
       for (const [ns, ne] of nightRanges) {
@@ -696,11 +701,11 @@
       return { hours, nightHours, basePay, transport, totalPay: basePay + transport, isDaily };
     }
 
-    // 締め曜日基準で「翌週の支払曜日」を返す（例：1/4月 → 1/6水締め → 1/14木払い）
+    // 締め曜日基準で「翌週の支払曜日」を返す
     function getPayDateStr(dateStr, job) {
       const d = parseDateStr(dateStr);
-      const closeDay = Number(job.closeDay ?? 3); // 3 = 水
-      const payDay = Number(job.payDay ?? 4);     // 4 = 木
+      const closeDay = Number(job.closeDay ?? 3); // 水曜
+      const payDay = Number(job.payDay ?? 4);     // 木曜
 
       const diffToClose = (closeDay - d.getDay() + 7) % 7;
       const closeDate = new Date(d.getFullYear(), d.getMonth(), d.getDate() + diffToClose);
@@ -713,7 +718,6 @@
         closeDate.getMonth(),
         closeDate.getDate() + diffToPay + 7
       );
-
       return { closeDateStr: toDateStr(closeDate), payDateStr: toDateStr(payDate) };
     }
 
@@ -896,7 +900,6 @@
       main.innerHTML = html;
     }
 
-    // シフトモーダル
     function openShiftModal(dateStr, shiftId = null) {
       if (!state.jobs.length) {
         alert('先に「勤務先」タブから勤務先を登録してください。');
@@ -1035,7 +1038,6 @@
       render();
     }
 
-    // 勤務先モーダル
     function setJobPayType(type) {
       jobPayType = type;
       document.getElementById('payTypeHourly').classList.toggle('active', type === 'hourly');
@@ -1168,12 +1170,6 @@
         }
       };
       reader.readAsText(file);
-    }
-
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
     }
 
     render();
